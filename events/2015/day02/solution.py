@@ -1,7 +1,9 @@
 from heapq import nsmallest
 from lib.file_system import read_input_data
+from lib.data_transmutation import split_by_newline, strings_to_nums
 
 data = read_input_data('2015', 'day02')
+data = split_by_newline(data)
 
 def calc_surface_area(l, w, h):
     return 2*l*w + 2*w*h + 2*h*l
@@ -17,8 +19,8 @@ def calc_volume(l, w, h):
 
 p1_total = 0
 p2_total = 0
-for row in data.split('\n'):
-    dimensions = [int(i) for i in row.split('x')]
+for row in data:
+    dimensions = strings_to_nums(row, split_by='x')
     l, w, h = dimensions
     p1_total+=calc_surface_area(l, w, h)
     p2_total+=calc_volume(l, w, h)
