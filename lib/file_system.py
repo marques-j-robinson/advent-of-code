@@ -1,5 +1,6 @@
 events = {
-    "2015": "events/2015"
+    "2015": "events/2015",
+    "2026": "events/2026"
 }
 
 def read_input_data(e, d):
